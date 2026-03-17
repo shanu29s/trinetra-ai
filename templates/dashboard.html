@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TRINETRA AI</title>
+
+<style>
+
+body{
+background:#0f172a;
+color:white;
+font-family:sans-serif;
+text-align:center;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+margin:20px;
+border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>👁 TRINETRA AI DASHBOARD</h1>
+
+<div class="card">
+<h2>Alert Status</h2>
+<h1 id="alert">Loading...</h1>
+</div>
+<div class="card">
+<h2>Live Camera</h2>
+<img src="/video" width="640">
+</div>
+<div class="card">
+<h2>Alert History</h2>
+<ul id="history"></ul>
+</div>
+
+<script>
+
+async function load(){
+
+let a = await fetch("/alert")
+let alert = await a.json()
+
+document.getElementById("alert").innerText = alert.alert
+
+let h = await fetch("/history")
+let history = await h.json()
+
+let html = ""
+
+history.reverse().forEach(e=>{
+html += "<li>"+e.time+" - "+e.event+"</li>"
+})
+
+document.getElementById("history").innerHTML = html
+
+}
+
+setInterval(load,2000)
+
+</script>
+
+</body>
+</html>
